@@ -5,7 +5,7 @@ import { useBurgerStore } from '@/stores/useBurgerStore';
 import { createLayerMesh, updateLayerMeshPosition, createContainerMesh, disposeMeshFactory } from '@/utils/meshFactory';
 import { calculatePolygonCount } from '@/utils/geometryOptimizer';
 
-const HEIGHT_SCALE = 0.5;
+const HEIGHT_SCALE = 1.0;
 
 export function useThreeScene(containerRef: React.RefObject<HTMLDivElement>) {
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -42,8 +42,8 @@ export function useThreeScene(containerRef: React.RefObject<HTMLDivElement>) {
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.set(0, 8, 12);
-    camera.lookAt(0, 0, 0);
+    camera.position.set(0, 20, 35);
+    camera.lookAt(0, 15, 0);
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -59,7 +59,9 @@ export function useThreeScene(containerRef: React.RefObject<HTMLDivElement>) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.target.set(0, 0, 0);
+    controls.target.set(0, 15, 0);
+    controls.minDistance = 15;
+    controls.maxDistance = 80;
     controls.update();
     controlsRef.current = controls;
 

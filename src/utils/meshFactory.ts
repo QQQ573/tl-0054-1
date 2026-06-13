@@ -3,8 +3,8 @@ import type { BurgerLayer, ContainerType } from '@/types/burger';
 import { CONTAINER_HEIGHTS } from '@/types/burger';
 import { optimizeGeometry, mergeGeometries } from './geometryOptimizer';
 
-const SCALE_FACTOR = 0.1;
-const HEIGHT_SCALE = 0.5;
+const SCALE_FACTOR = 1.0;
+const HEIGHT_SCALE = 1.0;
 
 const geometryCache = new Map<string, THREE.BufferGeometry>();
 const materialCache = new Map<string, THREE.MeshStandardMaterial>();
